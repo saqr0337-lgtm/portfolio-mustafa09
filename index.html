@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>System Breach</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    font-family: monospace;
+    color: #00ff00;
+}
+
+/* اهتزاز */
+@keyframes shake {
+    0% { transform: translate(2px, 2px); }
+    25% { transform: translate(-2px, -3px); }
+    50% { transform: translate(3px, 1px); }
+    75% { transform: translate(-1px, 2px); }
+    100% { transform: translate(1px, -2px); }
+}
+
+.shake {
+    animation: shake 0.1s infinite;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#message {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    color: red;
+    display: none;
+    text-align: center;
+    text-shadow: 0 0 10px red;
+}
+
+#log {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div id="message">💀 تم اختراق جميع الحسابات 💀</div>
+<div id="log"></div>
+
+<script>
+// Matrix
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "HACKING0123456789#$%^&*";
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+for (let i = 0; i < columns; i++) {
+    drops[i] = Math.random() * canvas.height;
+}
+
+function draw() {
+    ctx.fillStyle = "rgba(0,0,0,0.08)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ff00";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        const text = letters.charAt(Math.floor(Math.random() * letters.length));
+        ctx.fillText(text, i * fontSize, drops[i]);
+
+        if (drops[i] > canvas.height && Math.random() > 0.98) {
+            drops[i] = 0;
+        }
+
+        drops[i] += fontSize;
+    }
+}
+setInterval(draw, 30);
+
+// الرسالة + اهتزاز
+setTimeout(() => {
+    document.getElementById("message").style.display = "block";
+    document.body.classList.add("shake");
+}, 4000);
+
+// لوج السحب
+const logs = [
+"جارٍ سحب البيانات...",
+"تم اختراق النظام بنجاح",
+"سحب بيانات WhatsApp...",
+"سحب بيانات Facebook...",
+"سحب بيانات Instagram...",
+"سحب بيانات Telegram...",
+"سحب بيانات Messenger...",
+"سحب بيانات TikTok...",
+"جارٍ سحب الصور...",
+"تم تحميل جميع الملفات ✔",
+"⚠️ إنهاء العملية...",
+"💀 تم التحكم الكامل بالجهاز 💀",
+".........",
+"😂 بشفا يا حلو 😘"
+];
+
+let i = 0;
+function showLogs() {
+    if (i < logs.length) {
+        document.getElementById("log").innerHTML += logs[i] + "<br>";
+        i++;
+        setTimeout(showLogs, 1200);
+    }
+}
+
+setTimeout(showLogs, 5000);
+
+// النهاية في النص
+setTimeout(() => {
+    document.body.classList.remove("shake");
+    document.getElementById("message").innerHTML = "😂 بشفا يا حلو 😘";
+}, 16000);
+</script>
+
+</body>
+</html>
